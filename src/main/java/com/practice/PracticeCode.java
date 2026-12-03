@@ -1,5 +1,6 @@
 package com.practice;
 
+import com.practice.patterns.Builder.Student;
 import com.practice.patterns.Factory.ExcelReportGenerator;
 import com.practice.patterns.Factory.PdfReportGenerator;
 import com.practice.patterns.Factory.ReportGenerator;
@@ -19,7 +20,6 @@ public class PracticeCode {
 //        new PracticeCode().findFirstNonRepeatingCharacter(input);
 //        new PracticeCode().findFirstNonRepeatingCharacterUsingIntegerArray(input);
 
-
     }
 
     public void strategyPattern() {
@@ -34,6 +34,11 @@ public class PracticeCode {
         ReportGenerator pdfReportGenerator = new PdfReportGenerator();
         excelReportGenerator.generateReport();
         pdfReportGenerator.generateReport();
+    }
+
+    public void builderPattern(){
+        Student student = new Student.Builder(1, "Radha").rollNo(3).build();
+        System.out.println(student.id+" - "+ student.name);
     }
 
     public Character findFirstDuplicate(String input) {
