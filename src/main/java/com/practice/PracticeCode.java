@@ -1,0 +1,99 @@
+package com.practice;
+
+import com.practice.patterns.Factory.ExcelReportGenerator;
+import com.practice.patterns.Factory.PdfReportGenerator;
+import com.practice.patterns.Factory.ReportGenerator;
+import com.practice.patterns.Strategy.Addition;
+import com.practice.patterns.Strategy.Calculator;
+import com.practice.patterns.Strategy.Multiplication;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+
+public class PracticeCode {
+
+    public static void main(String[] args) {
+
+        String input = "abbcd";
+//        new PracticeCode().findFirstNonRepeatingCharacter(input);
+//        new PracticeCode().findFirstNonRepeatingCharacterUsingIntegerArray(input);
+
+
+    }
+
+    public void strategyPattern() {
+        Calculator calculatorAdd = new Calculator(new Addition());
+        Calculator calculatorMul = new Calculator(new Multiplication());
+        System.out.println("Add : " + calculatorAdd.calculate(10, 12));
+        System.out.println("Mul : " + calculatorMul.calculate(10, 12));
+    }
+
+    public void factoryPattern(){
+        ReportGenerator excelReportGenerator = new ExcelReportGenerator();
+        ReportGenerator pdfReportGenerator = new PdfReportGenerator();
+        excelReportGenerator.generateReport();
+        pdfReportGenerator.generateReport();
+    }
+
+    public Character findFirstDuplicate(String input) {
+        Character firstDuplicate = null;
+        HashSet<Character> characterHashSet = new HashSet<>();
+        for (Character character : input.toCharArray()) {
+            if (!characterHashSet.add(character)) {
+                System.out.println("first duplicate is : " + character);
+                return character;
+            }
+        }
+
+        return firstDuplicate;
+    }
+
+    public Character findFirstNonRepeatingCharacterUsingIntegerArray(String providedString) {
+        if (providedString == null || providedString.equals("")) {
+            System.out.println("Please provide valid String");
+            return null;
+        }
+        char[] chars = providedString.toCharArray();
+        Character firstNonRepeatingCharacter = null;
+        int[] characterIntegerArray = new int[128];
+        for (char c : chars) {
+            c = Character.toLowerCase(c);
+            characterIntegerArray[c]++;
+        }
+        for (char c : chars) {
+            char normalized = Character.toLowerCase(c);
+            if (characterIntegerArray[normalized] == 1) {
+                firstNonRepeatingCharacter = c;
+                break;
+            }
+        }
+        System.out.println("First not repeating character is : " + firstNonRepeatingCharacter);
+        return firstNonRepeatingCharacter;
+    }
+
+    public Character findFirstNonRepeatingCharacter(String providedString) {
+        if (providedString == null || providedString.equals("")) {
+            System.out.println("Please provide valid String");
+            return null;
+        }
+        char[] chars = providedString.toCharArray();
+        Character firstNonRepeatingCharacter = null;
+        Map<Character, Integer> hashMap = new HashMap<>();
+
+        for (char c : chars) {
+            c = Character.toLowerCase(c);
+            hashMap.put(c, hashMap.getOrDefault(c, 0) + 1);
+        }
+        for (char c : chars) {
+            char normalized = Character.toLowerCase(c);
+            if (hashMap.get(normalized) == 1) {
+                firstNonRepeatingCharacter = c;
+                break;
+            }
+        }
+        System.out.println("First not repeating character is : " + firstNonRepeatingCharacter);
+        return firstNonRepeatingCharacter;
+    }
+
+}
