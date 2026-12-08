@@ -1,5 +1,7 @@
 package com.practice;
 
+import com.practice.patterns.Adaptor.ExternalPaymentGateway;
+import com.practice.patterns.Adaptor.PaymentGatewayAdapter;
 import com.practice.patterns.Builder.Student;
 import com.practice.patterns.Factory.ExcelReportGenerator;
 import com.practice.patterns.Factory.PdfReportGenerator;
@@ -21,7 +23,14 @@ public class PracticeCode {
 //        new PracticeCode().findFirstNonRepeatingCharacter(input);
 //        new PracticeCode().findFirstNonRepeatingCharacterUsingIntegerArray(input);
 //        new PracticeCode().singleton();
-        new PracticeCode().singletonWithThreadSafety();
+//        new PracticeCode().singletonWithThreadSafety();
+        new PracticeCode().adaptorPattern();
+    }
+
+    public void adaptorPattern() {
+        ExternalPaymentGateway externalPaymentGateway = new ExternalPaymentGateway();
+        PaymentGatewayAdapter paymentGatewayAdapter = new PaymentGatewayAdapter(externalPaymentGateway);
+        paymentGatewayAdapter.pay(45.00);
     }
 
     public void strategyPattern() {
