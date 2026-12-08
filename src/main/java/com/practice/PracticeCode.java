@@ -6,6 +6,10 @@ import com.practice.patterns.Builder.Student;
 import com.practice.patterns.Factory.ExcelReportGenerator;
 import com.practice.patterns.Factory.PdfReportGenerator;
 import com.practice.patterns.Factory.ReportGenerator;
+import com.practice.patterns.Observer.EmailObserver;
+import com.practice.patterns.Observer.LoanApplication;
+import com.practice.patterns.Observer.LoanObserver;
+import com.practice.patterns.Observer.SmsObserver;
 import com.practice.patterns.Singleton.ConfigurationManager;
 import com.practice.patterns.Strategy.Addition;
 import com.practice.patterns.Strategy.Calculator;
@@ -24,9 +28,22 @@ public class PracticeCode {
 //        new PracticeCode().findFirstNonRepeatingCharacterUsingIntegerArray(input);
 //        new PracticeCode().singleton();
 //        new PracticeCode().singletonWithThreadSafety();
-        new PracticeCode().adaptorPattern();
+//        new PracticeCode().adaptorPattern();
+        new PracticeCode().observerPattern();
     }
 
+
+    public void observerPattern(){
+        LoanApplication loanApplication = new LoanApplication();
+        LoanObserver emailObserver = new EmailObserver();
+        LoanObserver smsObserver = new SmsObserver();
+
+        loanApplication.addObserver(emailObserver);
+        loanApplication.addObserver(smsObserver);
+
+        loanApplication.approve("LN10098355");
+
+    }
     public void adaptorPattern() {
         ExternalPaymentGateway externalPaymentGateway = new ExternalPaymentGateway();
         PaymentGatewayAdapter paymentGatewayAdapter = new PaymentGatewayAdapter(externalPaymentGateway);
