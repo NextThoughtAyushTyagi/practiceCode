@@ -4,6 +4,7 @@ import com.practice.patterns.Builder.Student;
 import com.practice.patterns.Factory.ExcelReportGenerator;
 import com.practice.patterns.Factory.PdfReportGenerator;
 import com.practice.patterns.Factory.ReportGenerator;
+import com.practice.patterns.Singleton.ConfigurationManager;
 import com.practice.patterns.Strategy.Addition;
 import com.practice.patterns.Strategy.Calculator;
 import com.practice.patterns.Strategy.Multiplication;
@@ -16,10 +17,11 @@ public class PracticeCode {
 
     public static void main(String[] args) {
 
-        String input = "abbcd";
+//        String input = "abbcd";
 //        new PracticeCode().findFirstNonRepeatingCharacter(input);
 //        new PracticeCode().findFirstNonRepeatingCharacterUsingIntegerArray(input);
-
+//        new PracticeCode().singleton();
+        new PracticeCode().singletonWithThreadSafety();
     }
 
     public void strategyPattern() {
@@ -29,16 +31,41 @@ public class PracticeCode {
         System.out.println("Mul : " + calculatorMul.calculate(10, 12));
     }
 
-    public void factoryPattern(){
+    public void factoryPattern() {
         ReportGenerator excelReportGenerator = new ExcelReportGenerator();
         ReportGenerator pdfReportGenerator = new PdfReportGenerator();
         excelReportGenerator.generateReport();
         pdfReportGenerator.generateReport();
     }
 
-    public void builderPattern(){
+    public void builderPattern() {
         Student student = new Student.Builder(1, "Radha").rollNo(3).build();
-        System.out.println(student.id+" - "+ student.name);
+        System.out.println(student.id + " - " + student.name);
+    }
+
+
+    public void singleton() {
+        ConfigurationManager configurationManager1 = ConfigurationManager.getInstance();
+        ConfigurationManager configurationManager2 = ConfigurationManager.getInstance();
+
+        if (configurationManager1 == configurationManager2) {
+            System.out.println("Same Manager");
+        }
+    }
+
+    public void singletonWithThreadSafety() {
+        Thread thread1 = new Thread(() -> {
+            ConfigurationManager configurationManager = ConfigurationManager.getInstance();
+            System.out.println("configurationManager  1 : " + configurationManager);
+        });
+
+        Thread thread2 = new Thread(() -> {
+            ConfigurationManager configurationManager = ConfigurationManager.getInstance();
+            System.out.println("configurationManager  1 : " + configurationManager);
+        });
+
+        thread1.start();
+        thread2.start();
     }
 
     public Character findFirstDuplicate(String input) {
