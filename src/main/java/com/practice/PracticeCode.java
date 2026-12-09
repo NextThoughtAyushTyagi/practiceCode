@@ -3,6 +3,10 @@ package com.practice;
 import com.practice.patterns.Adaptor.ExternalPaymentGateway;
 import com.practice.patterns.Adaptor.PaymentGatewayAdapter;
 import com.practice.patterns.Builder.Student;
+import com.practice.patterns.Decorator.BasicCoffee;
+import com.practice.patterns.Decorator.Coffee;
+import com.practice.patterns.Decorator.MilkDecorator;
+import com.practice.patterns.Decorator.WhippedDecorator;
 import com.practice.patterns.Factory.ExcelReportGenerator;
 import com.practice.patterns.Factory.PdfReportGenerator;
 import com.practice.patterns.Factory.ReportGenerator;
@@ -14,9 +18,14 @@ import com.practice.patterns.Singleton.ConfigurationManager;
 import com.practice.patterns.Strategy.Addition;
 import com.practice.patterns.Strategy.Calculator;
 import com.practice.patterns.Strategy.Multiplication;
+import com.practice.patterns.Template.LoanEligibilityStep;
+import com.practice.patterns.Template.LoanProcessingStep;
+import com.practice.patterns.Template.LoanValidationStep;
+import com.practice.patterns.Template.LoanWorkFlow;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 
 public class PracticeCode {
@@ -29,11 +38,40 @@ public class PracticeCode {
 //        new PracticeCode().singleton();
 //        new PracticeCode().singletonWithThreadSafety();
 //        new PracticeCode().adaptorPattern();
-        new PracticeCode().observerPattern();
+//        new PracticeCode().observerPattern();
+//        new PracticeCode().decoratorPattern();
+        new PracticeCode().templatePattern();
     }
 
 
-    public void observerPattern(){
+    public void templatePattern() {
+
+        LoanWorkFlow educationLoanWorkFlow = new LoanWorkFlow(List.of(new LoanEligibilityStep(), new LoanValidationStep()));
+        System.out.println("Education Work Flow ------");
+        educationLoanWorkFlow.execute();
+        System.out.println(" ");
+        System.out.println("Home Loan Work Flow ------");
+        LoanWorkFlow homeLoanWorkFlow = new LoanWorkFlow(List.of(new LoanValidationStep(), new LoanEligibilityStep()));
+        homeLoanWorkFlow.execute();
+        System.out.println(" ");
+
+    }
+
+    public void decoratorPattern() {
+
+        Coffee coffee = new BasicCoffee();
+        System.out.println("Basic Coffee : " + coffee.getCost());
+        System.out.println("Basic Coffee : " + coffee.getDescription());
+        coffee = new MilkDecorator(coffee);
+        System.out.println("Milk Coffee : " + coffee.getCost());
+        System.out.println("Milk Coffee : " + coffee.getDescription());
+        coffee = new WhippedDecorator(coffee);
+        System.out.println("Whipped Coffee : " + coffee.getCost());
+        System.out.println("Whipped Coffee : " + coffee.getDescription());
+
+    }
+
+    public void observerPattern() {
         LoanApplication loanApplication = new LoanApplication();
         LoanObserver emailObserver = new EmailObserver();
         LoanObserver smsObserver = new SmsObserver();
@@ -44,6 +82,7 @@ public class PracticeCode {
         loanApplication.approve("LN10098355");
 
     }
+
     public void adaptorPattern() {
         ExternalPaymentGateway externalPaymentGateway = new ExternalPaymentGateway();
         PaymentGatewayAdapter paymentGatewayAdapter = new PaymentGatewayAdapter(externalPaymentGateway);
