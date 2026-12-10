@@ -18,9 +18,7 @@ import com.practice.patterns.Observer.EmailObserver;
 import com.practice.patterns.Observer.LoanApplication;
 import com.practice.patterns.Observer.LoanObserver;
 import com.practice.patterns.Observer.SmsObserver;
-import com.practice.patterns.Proxy.CreditBureau;
-import com.practice.patterns.Proxy.CreditBureauProxy;
-import com.practice.patterns.Proxy.RealCreditBureau;
+import com.practice.patterns.Proxy.*;
 import com.practice.patterns.Singleton.ConfigurationManager;
 import com.practice.patterns.Strategy.Addition;
 import com.practice.patterns.Strategy.Calculator;
@@ -30,6 +28,7 @@ import com.practice.patterns.Template.LoanProcessingStep;
 import com.practice.patterns.Template.LoanValidationStep;
 import com.practice.patterns.Template.LoanWorkFlow;
 
+import java.lang.reflect.Proxy;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -49,13 +48,33 @@ public class PracticeCode {
 //        new PracticeCode().decoratorPattern();
 //        new PracticeCode().templatePattern();
 //        new PracticeCode().chainOfResponsibilityPattern();
-        new PracticeCode().proxyPattern();
+//        new PracticeCode().proxyPattern();
+//        new PracticeCode().proxyPatternJdkDynamixProxy();
+//        new PracticeCode().virtualProxy();
+        new PracticeCode().remoteProxy();
     }
 
+    public void remoteProxy(){
+        CreditBureauScore creditBureauScore = new RemoteCreditBureauProxy("/fetchBureauScore");
+        LoanService loanService = new LoanService(creditBureauScore);
+        loanService.evaluateLoan("ABjhdodf838djfsf8");
+    }
+    public void virtualProxy(){
+        LoanDocument loanDocument = new LoanDocumentProxy("MyDocument");
+        loanDocument.display();
+        loanDocument.display();
+    }
     public void proxyPattern() {
         CreditBureau realCreditBureau = new RealCreditBureau();
         CreditBureau proxyBureau = new CreditBureauProxy(realCreditBureau);
         proxyBureau.fetchCreditScore("ABchd7833");
+    }
+
+    public void proxyPatternJdkDynamixProxy() {
+        CreditBureau realCreditBureau = new RealCreditBureau();
+        CreditBureau proxyBureau = (CreditBureau) Proxy.newProxyInstance(CreditBureau.class.getClassLoader(), new Class<?>[]{CreditBureau.class}, new CreditBureauInvocationHandler(realCreditBureau));
+        proxyBureau.fetchCreditScore("Abck374");
+
     }
 
     public void chainOfResponsibilityPattern() {
