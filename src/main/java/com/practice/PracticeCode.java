@@ -3,6 +3,10 @@ package com.practice;
 import com.practice.patterns.Adaptor.ExternalPaymentGateway;
 import com.practice.patterns.Adaptor.PaymentGatewayAdapter;
 import com.practice.patterns.Builder.Student;
+import com.practice.patterns.ChainOfResponsibility.CustomerValidator;
+import com.practice.patterns.ChainOfResponsibility.IncomeValidator;
+import com.practice.patterns.ChainOfResponsibility.LoanHandler;
+import com.practice.patterns.ChainOfResponsibility.PanValidationHandler;
 import com.practice.patterns.Decorator.BasicCoffee;
 import com.practice.patterns.Decorator.Coffee;
 import com.practice.patterns.Decorator.MilkDecorator;
@@ -14,6 +18,9 @@ import com.practice.patterns.Observer.EmailObserver;
 import com.practice.patterns.Observer.LoanApplication;
 import com.practice.patterns.Observer.LoanObserver;
 import com.practice.patterns.Observer.SmsObserver;
+import com.practice.patterns.Proxy.CreditBureau;
+import com.practice.patterns.Proxy.CreditBureauProxy;
+import com.practice.patterns.Proxy.RealCreditBureau;
 import com.practice.patterns.Singleton.ConfigurationManager;
 import com.practice.patterns.Strategy.Addition;
 import com.practice.patterns.Strategy.Calculator;
@@ -40,9 +47,32 @@ public class PracticeCode {
 //        new PracticeCode().adaptorPattern();
 //        new PracticeCode().observerPattern();
 //        new PracticeCode().decoratorPattern();
-        new PracticeCode().templatePattern();
+//        new PracticeCode().templatePattern();
+//        new PracticeCode().chainOfResponsibilityPattern();
+        new PracticeCode().proxyPattern();
     }
 
+    public void proxyPattern() {
+        CreditBureau realCreditBureau = new RealCreditBureau();
+        CreditBureau proxyBureau = new CreditBureauProxy(realCreditBureau);
+        proxyBureau.fetchCreditScore("ABchd7833");
+    }
+
+    public void chainOfResponsibilityPattern() {
+        LoanHandler customerValidator = new CustomerValidator();
+        LoanHandler panValidationHandler = new PanValidationHandler();
+        LoanHandler incomeValidator = new IncomeValidator();
+        customerValidator.setNextHandler(panValidationHandler);
+        panValidationHandler.setNextHandler(incomeValidator);
+        com.practice.patterns.ChainOfResponsibility.LoanApplication loanApplication =
+                new com.practice.patterns.ChainOfResponsibility.LoanApplication("Radha Madhav", "", 3.26);
+        boolean approved = customerValidator.handle(loanApplication);
+        if (approved) {
+            System.out.println("All validations completed successfully.");
+        } else {
+            System.out.println("Loan application validation failed.");
+        }
+    }
 
     public void templatePattern() {
 
