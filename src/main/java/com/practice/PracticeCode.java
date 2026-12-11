@@ -1,5 +1,8 @@
 package com.practice;
 
+import ch.qos.logback.core.joran.conditional.ThenAction;
+import com.practice.MultiThreading.DocumentGenerationTask;
+import com.practice.MultiThreading.LoanProcessingTask;
 import com.practice.patterns.Adaptor.ExternalPaymentGateway;
 import com.practice.patterns.Adaptor.PaymentGatewayAdapter;
 import com.practice.patterns.Builder.Student;
@@ -51,19 +54,40 @@ public class PracticeCode {
 //        new PracticeCode().proxyPattern();
 //        new PracticeCode().proxyPatternJdkDynamixProxy();
 //        new PracticeCode().virtualProxy();
-        new PracticeCode().remoteProxy();
+//        new PracticeCode().remoteProxy();
+        new PracticeCode().testThreads();
     }
 
-    public void remoteProxy(){
+    public void testThreads() {
+        LoanProcessingTask loanProcessingTask = new LoanProcessingTask();
+        DocumentGenerationTask documentGenerationTask = new DocumentGenerationTask();
+        Thread documentGenerationThread = new Thread(documentGenerationTask);
+        Thread lambdaThread = new Thread(() -> {
+            try {
+                System.out.println("Thread is going to sleep for 4 seconds ...");
+                Thread.sleep(4000);
+                System.out.println("Thread is active again...");
+            } catch (InterruptedException interruptedException) {
+                interruptedException.getStackTrace();
+            }
+        });
+        loanProcessingTask.start();
+        documentGenerationThread.start();
+        lambdaThread.start();
+    }
+
+    public void remoteProxy() {
         CreditBureauScore creditBureauScore = new RemoteCreditBureauProxy("/fetchBureauScore");
         LoanService loanService = new LoanService(creditBureauScore);
         loanService.evaluateLoan("ABjhdodf838djfsf8");
     }
-    public void virtualProxy(){
+
+    public void virtualProxy() {
         LoanDocument loanDocument = new LoanDocumentProxy("MyDocument");
         loanDocument.display();
         loanDocument.display();
     }
+
     public void proxyPattern() {
         CreditBureau realCreditBureau = new RealCreditBureau();
         CreditBureau proxyBureau = new CreditBureauProxy(realCreditBureau);
